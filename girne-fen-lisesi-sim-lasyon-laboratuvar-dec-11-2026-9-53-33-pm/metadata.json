@@ -1,0 +1,6 @@
+{
+  "name": "OKAN BOZKURT – Girne Fen Lisesi 9. Sınıf Simülasyon Laboratuvarı",
+  "description": "MEB Türkiye Yüzyılı Maarif Modeli uyumlu 9. sınıf Matematik, Fizik, Kimya ve Biyoloji etkileşimli 2D/3D sanal simülasyon laboratuvarı, soru bankası ve yapay zekâ bilimsel asistanı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
