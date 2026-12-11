@@ -18,22 +18,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Download source archive
+        run: |
+          curl -L --fail --retry 3 -o source.zip "https://codeload.github.com/${GITHUB_REPOSITORY}/zip/refs/heads/main"
+          unzip -q source.zip -d source
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm/package-lock.json
+          cache-dependency-path: source/okan-bozkurt-girne-fen-lisesi-trabzon-9-sinif-simulasyon-laboratuvari-main/girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm/package-lock.json
 
       - name: Install dependencies
-        working-directory: girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm
+        working-directory: source/okan-bozkurt-girne-fen-lisesi-trabzon-9-sinif-simulasyon-laboratuvari-main/girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm
         run: npm ci
 
       - name: Build project
-        working-directory: girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm
+        working-directory: source/okan-bozkurt-girne-fen-lisesi-trabzon-9-sinif-simulasyon-laboratuvari-main/girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm
         run: npm run build
 
       - name: Configure Pages
@@ -42,7 +44,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm/dist
+          path: source/okan-bozkurt-girne-fen-lisesi-trabzon-9-sinif-simulasyon-laboratuvari-main/girne-fen-lisesi-sim-lasyon-laboratuvar-dec-11-2026-9-53-33-pm/dist
 
   deploy:
     environment:
